@@ -1,15 +1,14 @@
 import os
-import time
 import random
-import numpy as np
+import time
 
+import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
 from config import get_config
+from layers import MultiBoxLoss, PriorBox
 from models import RetinaFace
-from layers import PriorBox, MultiBoxLoss
-
 from utils.dataset import WiderFaceDetection
 from utils.transform import Augmentation
 

@@ -1,7 +1,8 @@
-import cv2
 import random
-import numpy as np
 from typing import Tuple
+
+import cv2
+import numpy as np
 
 from utils.box_utils import matrix_iof
 
@@ -17,14 +18,14 @@ def _crop(image, boxes, labels, landmarks, image_size):
         h = w
 
         if width == w:
-            l = 0
+            left = 0
         else:
-            l = random.randrange(width - w)
+            left = random.randrange(width - w)
         if height == h:
             t = 0
         else:
             t = random.randrange(height - h)
-        roi = np.array((l, t, l + w, t + h))
+        roi = np.array((left, t, left + w, t + h))
 
         value = matrix_iof(boxes, roi[np.newaxis])
         flag = (value >= 1)

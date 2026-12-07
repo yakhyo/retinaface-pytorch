@@ -1,8 +1,8 @@
-import numpy as np
 from typing import Tuple
 
+import numpy as np
 import torch
-from torch import nn, Tensor
+from torch import Tensor
 
 
 def xywh2xyxy(boxes: Tensor | np.ndarray) -> Tensor | np.ndarray:

@@ -1,9 +1,9 @@
 from collections import OrderedDict
-from typing import Any, Callable, List, Optional
+from typing import Callable, List, Optional
 
 import torch
-from torch import nn, Tensor
 import torch.nn.functional as F
+from torch import Tensor, nn
 
 
 def _make_divisible(v: float, divisor: int = 8) -> int:
@@ -143,8 +143,9 @@ class SSH(nn.Module):
             Tensor: Output feature map after applying SSH operations and ReLU activation.
         """
         conv3X3 = self.conv3X3(x)
-        conv5X5 = self.conv5X5_2(self.conv5X5_1(x))
-        conv7X7 = self.conv7x7_3(self.conv7X7_2(self.conv5X5_1(x)))
+        conv5X5_1 = self.conv5X5_1(x)
+        conv5X5 = self.conv5X5_2(conv5X5_1)
+        conv7X7 = self.conv7x7_3(self.conv7X7_2(conv5X5_1))
 
         out = torch.cat([conv3X3, conv5X5, conv7X7], dim=1)
         return F.relu(out, inplace=True)

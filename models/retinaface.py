@@ -1,21 +1,20 @@
 from typing import List, Tuple
 
 import torch
-from torch import nn, Tensor
 import torch.nn.functional as F
 import torchvision.models._utils as _utils
+from torch import Tensor, nn
 
 from models.backbones import (
+    mobilenet_v1,
     mobilenet_v1_025,
     mobilenet_v1_050,
-    mobilenet_v1,
     mobilenet_v2,
     resnet18,
     resnet34,
-    resnet50
+    resnet50,
 )
-from torchvision import models
-from models.common import SSH, FPN, IntermediateLayerGetterByIndex
+from models.common import FPN, SSH, IntermediateLayerGetterByIndex
 
 
 def get_layer_extractor(cfg, backbone):

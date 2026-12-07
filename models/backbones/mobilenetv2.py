@@ -1,10 +1,10 @@
+from typing import Any, List, Optional
+
 import torch
-from torch import nn, Tensor
+from torch import Tensor, nn
 from torchvision.models import MobileNet_V2_Weights
 
-from models.common import _make_divisible, Conv2dNormActivation, IntermediateLayerGetterByIndex
-
-from typing import Any, List, Optional
+from models.common import Conv2dNormActivation, IntermediateLayerGetterByIndex, _make_divisible
 
 __all__ = ["mobilenet_v2"]
 

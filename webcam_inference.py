@@ -1,15 +1,15 @@
-import os
-import cv2
 import argparse
-import numpy as np
+import os
 
+import cv2
+import numpy as np
 import torch
 
-from layers import PriorBox
 from config import get_config
+from layers import PriorBox
 from models import RetinaFace
-from utils.general import draw_detections
 from utils.box_utils import decode, decode_landmarks, nms
+from utils.general import draw_detections
 
 
 def parse_arguments():
@@ -66,7 +66,7 @@ def parse_arguments():
         default=0.6,
         help='Visualization threshold for displaying detections'
     )
-    
+
     # Video saving options
     parser.add_argument(
         '--source',
@@ -74,7 +74,7 @@ def parse_arguments():
         default='0',
         help='Input video path or Webcam source (default: 0)'
     )
-    
+
     parser.add_argument(
         '--save-video',
         action='store_true',
@@ -153,7 +153,7 @@ def main(params):
         cap = cv2.VideoCapture(int(params.source))
     else:
         cap = cv2.VideoCapture(params.source)
-    
+
     if not cap.isOpened():
         print("Error: Could not open video source.")
         return

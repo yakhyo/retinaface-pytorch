@@ -1,9 +1,8 @@
+from typing import Any, Callable, List, Optional, Tuple, Type
+
 import torch
-from torch import nn, Tensor
+from torch import Tensor, nn
 from torchvision.models import ResNet18_Weights, ResNet34_Weights, ResNet50_Weights
-
-from typing import Any, Callable, List, Optional, Type, Tuple
-
 
 __all__ = ["resnet18", "resnet34", "resnet50"]
 
@@ -257,7 +256,7 @@ def _resnet(block: Type[BasicBlock], layers: List[int], weights: Optional[ResNet
 
 def resnet18(*, pretrained: bool = True, progress: bool = True, **kwargs: Any) -> ResNet:
     if pretrained:
-        weights = ResNet18_Weights.IMAGENET1K_V1 
+        weights = ResNet18_Weights.IMAGENET1K_V1
     else:
         weights = None
     return _resnet(BasicBlock, [2, 2, 2, 2], weights, progress, **kwargs)
@@ -265,7 +264,7 @@ def resnet18(*, pretrained: bool = True, progress: bool = True, **kwargs: Any) -
 
 def resnet34(*, pretrained: bool = True, progress: bool = True, **kwargs: Any) -> ResNet:
     if pretrained:
-        weights = ResNet34_Weights.IMAGENET1K_V1 
+        weights = ResNet34_Weights.IMAGENET1K_V1
     else:
         weights = None
     return _resnet(BasicBlock, [3, 4, 6, 3], weights, progress, **kwargs)
@@ -273,7 +272,7 @@ def resnet34(*, pretrained: bool = True, progress: bool = True, **kwargs: Any) -
 
 def resnet50(*, pretrained: bool = True, progress: bool = True, **kwargs: Any) -> ResNet:
     if pretrained:
-        weights = ResNet50_Weights.IMAGENET1K_V2 
+        weights = ResNet50_Weights.IMAGENET1K_V2
     else:
         weights = None
 
