@@ -1,10 +1,10 @@
+from typing import List
+
 import torch
-from torch import nn, Tensor
-from typing import List, Optional, Callable
-
-from models.common import _make_divisible, Conv2dNormActivation, DepthWiseSeparableConv2d
-
 import torchvision.models._utils as _utils
+from torch import Tensor, nn
+
+from models.common import Conv2dNormActivation, DepthWiseSeparableConv2d, _make_divisible
 
 __all__ = ["mobilenet_v1_025", "mobilenet_v1_050", "mobilenet_v1"]
 

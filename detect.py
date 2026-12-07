@@ -1,16 +1,15 @@
-import os
-import cv2
-import time
 import argparse
-import numpy as np
+import os
 
+import cv2
+import numpy as np
 import torch
 
-from layers import PriorBox
 from config import get_config
+from layers import PriorBox
 from models import RetinaFace
-from utils.general import draw_detections
 from utils.box_utils import decode, decode_landmarks, nms
+from utils.general import draw_detections
 
 
 def parse_arguments():

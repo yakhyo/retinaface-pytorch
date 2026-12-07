@@ -1,7 +1,8 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from utils.box_utils import match, log_sum_exp
+
+from utils.box_utils import log_sum_exp, match
 
 
 class MultiBoxLoss(nn.Module):
@@ -52,7 +53,7 @@ class MultiBoxLoss(nn.Module):
         """
         Multibox Loss
         Args:
-            predictions (tuple): A tuple containing localization predictions, 
+            predictions (tuple): A tuple containing localization predictions,
             confidence predictions, and prior boxes from the SSD network.
                 conf shape: torch.size(batch_size, num_priors, num_classes)
                 loc shape: torch.size(batch_size, num_priors, 4)

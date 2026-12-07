@@ -1,9 +1,8 @@
 import math
-import numpy as np
 from itertools import product
+from typing import Tuple
 
 import torch
-from typing import Tuple
 
 
 class PriorBox:

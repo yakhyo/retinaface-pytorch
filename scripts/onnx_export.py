@@ -1,9 +1,10 @@
-import os
 import argparse
+import os
+
 import torch
 
-from models import RetinaFace
 from config import get_config
+from models import RetinaFace
 
 
 def parse_arguments():

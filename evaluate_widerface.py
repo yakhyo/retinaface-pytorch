@@ -1,16 +1,15 @@
-import os
-import cv2
-import time
 import argparse
-import numpy as np
+import os
+import time
 
+import cv2
+import numpy as np
 import torch
 
-from layers import PriorBox
 from config import get_config
+from layers import PriorBox
 from models import RetinaFace
 from utils.box_utils import decode, decode_landmarks, nms
-
 
 
 def parse_arguments():
@@ -93,6 +92,18 @@ def resize_image(image, target_size=1600, max_size=2150):
         resize = float(max_size) / float(im_size_max)
 
     return resize
+
+
+def write_widerface_txt(save_name, detections):
+    """Write one image's detections (rows of x1, y1, x2, y2, score) in the WIDER FACE txt format.
+
+    Coordinates are written as full-precision floats: truncating them to int moves the boxes and changes AP.
+    """
+    with open(save_name, "w") as fd:
+        fd.write(os.path.basename(save_name)[:-4] + "\n")
+        fd.write(f"{len(detections)}\n")
+        for x1, y1, x2, y2, score in detections[:, :5].tolist():
+            fd.write(f"{x1!r} {y1!r} {x2 - x1!r} {y2 - y1!r} {score!r}\n")
 
 
 def main(params):
@@ -188,18 +199,7 @@ def main(params):
         dirname = os.path.dirname(save_name)
         if not os.path.isdir(dirname):
             os.makedirs(dirname)
-        with open(save_name, "w") as fd:
-            file_name = os.path.basename(save_name)[:-4] + "\n"
-            bboxs_num = str(len(detections)) + "\n"
-            fd.write(file_name)
-            fd.write(bboxs_num)
-            for box in detections:
-                x = int(box[0])
-                y = int(box[1])
-                w = int(box[2]) - int(box[0])
-                h = int(box[3]) - int(box[1])
-                confidence = str(box[4])
-                fd.write(f"{x} {y} {w} {h} {confidence}\n")
+        write_widerface_txt(save_name, detections)
 
         print('im_detect: {:d}/{:d} forward_pass_time: {:.4f}s'.format(idx + 1, num_images, forward_pass))
 
